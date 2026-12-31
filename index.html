@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Photography & Video</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p class="tagline">Media Arts · Documentary Photography · Video Essays</p>
+    <nav>
+      <a href="#photography">Photography</a>
+      <a href="#video">Video</a>
+      <a href="mailto:you@example.com">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="photography">
+      <h2>Selected Photography</h2>
+      <div class="gallery">
+        <figure><img src="images/01.jpg" alt="Film crew reviewing camera monitor" loading="lazy"></figure>
+        <figure><img src="images/02.jpg" alt="Indoor swimming pool lane line" loading="lazy"></figure>
+        <figure><img src="images/03.jpg" alt="Bluegrass trio performing live on stage" loading="lazy"></figure>
+        <figure><img src="images/04.jpg" alt="Hands holding iridescent glazed ceramic house" loading="lazy"></figure>
+        <figure><img src="images/05.jpg" alt="Two people pruning shrubs outdoors" loading="lazy"></figure>
+        <figure><img src="images/06.jpg" alt="Outdoor group demonstration" loading="lazy"></figure>
+        <figure><img src="images/07.jpg" alt="Hawk perched on greenhouse roof" loading="lazy"></figure>
+        <figure><img src="images/08.jpg" alt="Antioch Farm ecological learning lab sign" loading="lazy"></figure>
+        <figure><img src="images/09.jpg" alt="Speaker addressing community group" loading="lazy"></figure>
+        <figure><img src="images/10.jpg" alt="Indoor pool steps and handrail" loading="lazy"></figure>
+        <figure><img src="images/11.jpg" alt="Illuminated miniature ceramic village" loading="lazy"></figure>
+        <figure><img src="images/12.jpg" alt="Live concert vocalist in front of red curtain" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2>Video & Essays</h2>
+      <div class="video-card">
+        <!-- Replace VIDEO_ID with your YouTube video ID once uploaded -->
+        <div class="video-wrapper">
+          <iframe 
+            src="https://youtube-nocookie.com" 
+            title="The Division Video Essay" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <h3>The Division: Grief, Abandonment & Moral Injury</h3>
+        <p>A video essay examining how Tom Clancy's The Division and The Division 2 explore dark, vulnerable human themes beneath their tactical-shooter exterior.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Your Name · Built with HTML/CSS on GitHub Pages</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
